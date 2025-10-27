@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MessROBO - Hostel Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root">
+      <div class="bg-black text-gray-200 min-h-screen relative overflow-x-hidden">
+        <!-- Background Effects -->
+        <img src="https://raw.githubusercontent.com/gauravghai/ani-login-form/master/gradient.png" alt="gradient" class="absolute top-0 right-0 opacity-50 z-0" style="pointer-events: none;"/>
+        <div class="h-0 w-[30rem] top-1/4 right-0 absolute box-shadow-[0_0_700px_150px_rgba(128,0,128,0.5)] -rotate-30 z-0"></div>
+        
+        <div class="container mx-auto px-4 sm:px-8 relative z-10">
+          <header class="flex justify-between items-center py-4 md:py-6 lg:px-12 fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-sm">
+            <h1 data-aos="fade-down" data-aos-duration="1500" id="logo" class="text-4xl font-light cursor-pointer">
+              MessROBO
+            </h1>
+            <nav class="hidden md:flex items-center gap-12">
+              <a href="#" data-section="announcements" data-aos="fade-down" data-aos-duration="1500" class="nav-link text-base tracking-wider transition-colors duration-200 hover:text-purple-300">Announcements</a>
+              <a href="#" data-section="menu" data-aos="fade-down" data-aos-duration="2000" class="nav-link text-base tracking-wider transition-colors duration-200 hover:text-purple-300">Menu</a>
+              <a href="#" data-section="complaints" data-aos="fade-down" data-aos-duration="2500" class="nav-link text-base tracking-wider transition-colors duration-200 hover:text-purple-300">Complaints</a>
+              <a href="#" data-section="feedback" data-aos="fade-down" data-aos-duration="3000" class="nav-link text-base tracking-wider transition-colors duration-200 hover:text-purple-300">Feedback</a>
+            </nav>
+            <button id="signInBtn" class="bg-gray-300 hover:bg-white text-black py-3 px-8 rounded-full font-medium transition-colors duration-200">
+              SIGN IN
+            </button>
+          </header>
+
+          <main class="pt-16 pb-24">
+            <!-- Landing Section -->
+            <section id="home-section" class="app-section">
+                <div class="min-h-[80vh] flex items-center">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                      <div class="z-10">
+                        <div data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0" data-aos-duration="1500">
+                          <div class="relative w-72 h-10 rounded-full p-0.5 bg-gradient-to-r from-gray-600 via-purple-600 to-gray-600 bg-[size:200%_100%] animate-gradient shadow-lg shadow-purple-500/20">
+                            <div class="absolute inset-0.5 bg-black rounded-full flex items-center justify-center cursor-pointer group">
+                              <span class="font-mono text-sm group-hover:text-purple-400 transition-colors">INTRODUCING |</span>
+                            </div>
+                          </div>
+                        </div>
+              
+                        <h1 data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0" data-aos-duration="2000" class="text-5xl lg:text-6xl font-semibold tracking-wider my-8 leading-tight text-shadow">
+                          Online<br /> MESS/HOSTEL Manager<br /> And Viewer
+                        </h1>
+                        
+                        <p data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0" data-aos-duration="2500" class="text-lg text-gray-400 tracking-wide max-w-md">
+                          MessROBO is an online mess and hostel management system that allows users to view menus, make complaints, and provide feedback easily through a user-friendly interface.
+                        </p>
+              
+                        <div data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0" data-aos-duration="3000" class="flex items-center gap-4 mt-10">
+                          <a href="#" class="border border-gray-700 hover:bg-gray-900 text-white py-3 px-6 rounded-full text-lg font-semibold tracking-wider transition-colors">
+                            Contacts &gt;
+                          </a>
+                          <a href="#" class="bg-gray-200 hover:bg-gray-400 text-black py-3 px-6 rounded-full text-lg font-semibold tracking-wider transition-colors">
+                            Get Started &gt;
+                          </a>
+                        </div>
+                      </div>
+              
+                      <div class="absolute top-0 right-0 w-full h-full md:relative md:h-auto md:w-auto opacity-30 md:opacity-100">
+                         <spline-viewer 
+                            data-aos="fade-zoom-in"
+                            data-aos-easing="ease-in-back"
+                            data-aos-delay="300"
+                            data-aos-offset="0"
+                            data-aos-duration="3000" 
+                            url="https://prod.spline.design/JioVhzdo9O3ktUUp/scene.splinecode"
+                            style="width: 100%; height: 80vh; min-height: 600px;"
+                          ></spline-viewer>
+                      </div>
+                    </div>
+                  </div>
+            </section>
+
+            <!-- Announcements Section -->
+            <section id="announcements-section" class="app-section hidden">
+                <div class="max-w-4xl mx-auto pt-16">
+                    <h2 data-aos="fade-up" class="text-4xl font-bold text-center mb-12 text-purple-300">Announcements</h2>
+                    <div id="announcements-list" class="space-y-6">
+                      <!-- Announcements will be injected here by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Menu Section -->
+            <section id="menu-section" class="app-section hidden">
+                <div class="max-w-5xl mx-auto pt-16">
+                    <h2 data-aos="fade-up" class="text-4xl font-bold text-center mb-12 text-purple-300">Weekly Mess Menu</h2>
+                    <div id="menu-day-selector" data-aos="fade-up" data-aos-delay="100" class="flex justify-center flex-wrap gap-2 mb-8">
+                      <!-- Day buttons will be injected here by JS -->
+                    </div>
+                    <div id="menu-cards" data-aos="fade-up" data-aos-delay="200" class="grid md:grid-cols-3 gap-6">
+                      <!-- Menu cards will be injected here by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Complaints Section -->
+            <section id="complaints-section" class="app-section hidden">
+                <div class="max-w-2xl mx-auto pt-16">
+                    <h2 data-aos="fade-up" class="text-4xl font-bold text-center mb-12 text-purple-300">File a Complaint</h2>
+                    <div data-aos="fade-up" data-aos-delay="100" class="bg-gray-900/50 border border-gray-800 rounded-lg p-8 backdrop-blur-sm shadow-lg">
+                      <div id="complaint-success" class="text-center hidden">
+                        <h3 class="text-2xl font-semibold text-green-400">Thank You!</h3>
+                        <p class="text-gray-300 mt-2">Your complaint has been registered. We will look into it shortly.</p>
+                      </div>
+                      <form id="complaint-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                          <div>
+                            <label for="name" class="block text-sm font-medium text-gray-400 mb-2">Full Name</label>
+                            <input type="text" name="name" id="name" required class="w-full bg-gray-800 border-gray-700 rounded-md p-3 text-white focus:ring-purple-500 focus:border-purple-500 transition"/>
+                          </div>
+                          <div>
+                            <label for="room" class="block text-sm font-medium text-gray-400 mb-2">Room Number</label>
+                            <input type="text" name="room" id="room" required class="w-full bg-gray-800 border-gray-700 rounded-md p-3 text-white focus:ring-purple-500 focus:border-purple-500 transition"/>
+                          </div>
+                        </div>
+                        <div>
+                          <label for="category" class="block text-sm font-medium text-gray-400 mb-2">Category</label>
+                          <select name="category" id="category" required class="w-full bg-gray-800 border-gray-700 rounded-md p-3 text-white focus:ring-purple-500 focus:border-purple-500 transition">
+                            <option value="Electrical">Electrical</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Other">Other</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label for="description" class="block text-sm font-medium text-gray-400 mb-2">Describe the Issue</label>
+                          <textarea name="description" id="description" rows="4" required class="w-full bg-gray-800 border-gray-700 rounded-md p-3 text-white focus:ring-purple-500 focus:border-purple-500 transition"></textarea>
+                        </div>
+                        <div class="text-center pt-4">
+                          <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-10 rounded-full transition-colors text-lg">Submit Request</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+            </section>
+
+            <!-- Feedback Section -->
+            <section id="feedback-section" class="app-section hidden">
+                <div class="max-w-2xl mx-auto pt-16">
+                    <h2 data-aos="fade-up" class="text-4xl font-bold text-center mb-12 text-purple-300">Give Your Feedback</h2>
+                    <div data-aos="fade-up" data-aos-delay="100" class="bg-gray-900/50 border border-gray-800 rounded-lg p-8 backdrop-blur-sm shadow-lg">
+                      <div id="feedback-success" class="text-center hidden">
+                        <h3 class="text-2xl font-semibold text-green-400">Thanks for your feedback!</h3>
+                        <p class="text-gray-300 mt-2">We appreciate you taking the time to help us improve.</p>
+                      </div>
+                      <form id="feedback-form">
+                        <p class="text-center text-lg text-gray-300 mb-2">How was your overall experience?</p>
+                        <div id="feedback-ratings" class="flex justify-center gap-4 sm:gap-8 my-6">
+                            <!-- Ratings injected by JS -->
+                        </div>
+                        <div class="mt-8">
+                          <label for="feedbackText" class="block text-sm font-medium text-gray-400 mb-2">Any specific comments or suggestions?</label>
+                          <textarea name="feedbackText" id="feedbackText" rows="4" placeholder="Tell us more..." class="w-full bg-gray-800 border-gray-700 rounded-md p-3 text-white focus:ring-purple-500 focus:border-purple-500 transition"></textarea>
+                        </div>
+                        <div class="text-center pt-6">
+                          <button id="feedback-submit-btn" type="submit" disabled class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-10 rounded-full transition-colors text-lg disabled:bg-gray-600 disabled:cursor-not-allowed">
+                            Send Feedback
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md justify-center items-center z-50">
+      <div class="relative w-[256px] h-[256px] flex justify-center items-center">
+        <!-- Animated background rings -->
+        <div id="modal-ring-container"></div>
+        <div class="absolute w-[400px] bg-[#1f293a] p-8 rounded-2xl shadow-2xl shadow-cyan-500/20">
+          <button id="closeModalBtn" class="absolute top-2 right-4 text-gray-400 hover:text-white text-2xl">&times;</button>
+          <h2 class="text-3xl font-bold text-[#0ef] text-center mb-6">Login</h2>
+          <form action="#">
+            <div class="relative my-6">
+              <input type="email" required class="w-full h-12 bg-transparent border-2 border-[#2c4766] outline-none rounded-full text-base text-white px-5 transition-colors duration-500 focus:border-[#0ef] peer" />
+              <label class="absolute top-1/2 left-5 -translate-y-1/2 text-base text-white pointer-events-none transition-all duration-500 peer-focus:top-0 peer-focus:text-xs peer-focus:bg-[#1f293a] peer-focus:px-2 peer-focus:text-[#0ef] peer-valid:top-0 peer-valid:text-xs peer-valid:bg-[#1f293a] peer-valid:px-2 peer-valid:text-[#0ef]">Email</label>
+            </div>
+            <div class="relative my-6">
+              <input type="password" required class="w-full h-12 bg-transparent border-2 border-[#2c4766] outline-none rounded-full text-base text-white px-5 transition-colors duration-500 focus:border-[#0ef] peer" />
+              <label class="absolute top-1/2 left-5 -translate-y-1/2 text-base text-white pointer-events-none transition-all duration-500 peer-focus:top-0 peer-focus:text-xs peer-focus:bg-[#1f293a] peer-focus:px-2 peer-focus:text-[#0ef] peer-valid:top-0 peer-valid:text-xs peer-valid:bg-[#1f293a] peer-valid:px-2 peer-valid:text-[#0ef]">Password</label>
+            </div>
+            <div class="text-center -mt-2 mb-4">
+              <a href="#" class="text-sm text-white hover:underline">Forgot your password?</a>
+            </div>
+            <button type="submit" class="w-full h-11 bg-[#0ef] border-none outline-none rounded-full cursor-pointer text-base text-[#1f293a] font-semibold">Login</button>
+            <div class="text-center mt-5">
+              <p class="text-white text-sm">Don't have an account? <a href="#" class="text-[#0ef] font-semibold hover:underline">Signup</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.86/build/spline-viewer.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+          // --- DATA ---
+          const mockAnnouncements = [
+            { id: 1, title: 'Urgent: Water Supply Disruption', content: 'There will be a temporary disruption in the water supply tomorrow from 10 AM to 2 PM for maintenance work. Please store water in advance.', category: 'Notice', status: 'Urgent', date: 'October 26, 2023' },
+            { id: 2, title: 'Annual Hostel Sports Day', content: 'Get ready for the annual sports day! Registrations are open until November 5th. Events include cricket, football, and athletics.', category: 'Event', status: 'New', date: 'October 25, 2023' },
+            { id: 3, title: 'Mess Fee Payment Deadline', content: 'The deadline for paying this month\'s mess fee is October 31st. A late fee of $5 will be applied after the due date.', category: 'Deadline', date: 'October 20, 2023' },
+            { id: 4, title: 'Diwali Celebration Plans', content: 'Join us for the Diwali celebration in the common area on November 12th. There will be music, sweets, and fireworks.', category: 'Event', date: 'October 18, 2023' },
+          ];
+        
+          const mockMenu = {
+            Monday: { breakfast: [{ name: 'Aloo Paratha', rating: 4 }], lunch: [{ name: 'Rajma Chawal', rating: 5 }], dinner: [{ name: 'Paneer Butter Masala', rating: 4 }] },
+            Tuesday: { breakfast: [{ name: 'Idli Sambar', rating: 5 }], lunch: [{ name: 'Lemon Rice & Curd', rating: 3 }], dinner: [{ name: 'Chole Bhature', rating: 5 }] },
+            Wednesday: { breakfast: [{ name: 'Poha', rating: 4 }], lunch: [{ name: 'Kadhi Pakoda & Rice', rating: 4 }], dinner: [{ name: 'Mix Veg & Roti', rating: 3 }] },
+            Thursday: { breakfast: [{ name: 'Masala Dosa', rating: 5 }], lunch: [{ name: 'Dal Makhani & Rice', rating: 4 }], dinner: [{ name: 'Pav Bhaji', rating: 5 }] },
+            Friday: { breakfast: [{ name: 'Oats Upma', rating: 3 }], lunch: [{ name: 'Veg Biryani & Raita', rating: 5 }], dinner: [{ name: 'Chilli Paneer', rating: 4 }] },
+            Saturday: { breakfast: [{ name: 'Bread Omelette', rating: 4 }], lunch: [{ name: 'Amritsari Kulcha', rating: 5 }], dinner: [{ name: 'Special Thali', rating: 5 }] },
+            Sunday: { breakfast: [{ name: 'Puri Sabji', rating: 4 }], lunch: [{ name: 'Chicken Curry / Shahi Paneer', rating: 5 }], dinner: [{ name: 'Fried Rice & Manchurian', rating: 4 }] },
+          };
+        
+          const feedbackRatings = [ { emoji: '😠', label: 'Very Bad' }, { emoji: '😞', label: 'Bad' }, { emoji: '😐', label: 'Okay' }, { emoji: '😊', label: 'Good' }, { emoji: '😍', label: 'Excellent' }];
+
+          let currentMenuRatings = JSON.parse(JSON.stringify(mockMenu)); // Deep copy for mutable ratings
+          let selectedFeedbackRating = null;
+
+          // --- ELEMENT SELECTORS ---
+          const sections = document.querySelectorAll('.app-section');
+          const navLinks = document.querySelectorAll('.nav-link');
+          const logo = document.getElementById('logo');
+          const signInBtn = document.getElementById('signInBtn');
+          const loginModal = document.getElementById('login-modal');
+          const closeModalBtn = document.getElementById('closeModalBtn');
+          const modalRingContainer = document.getElementById('modal-ring-container');
+
+          // Announcements
+          const announcementsList = document.getElementById('announcements-list');
+
+          // Menu
+          const menuDaySelector = document.getElementById('menu-day-selector');
+          const menuCardsContainer = document.getElementById('menu-cards');
+
+          // Complaints
+          const complaintForm = document.getElementById('complaint-form');
+          const complaintSuccess = document.getElementById('complaint-success');
+
+          // Feedback
+          const feedbackForm = document.getElementById('feedback-form');
+          const feedbackSuccess = document.getElementById('feedback-success');
+          const feedbackRatingsContainer = document.getElementById('feedback-ratings');
+          const feedbackSubmitBtn = document.getElementById('feedback-submit-btn');
+
+          // --- RENDER FUNCTIONS ---
+          
+          function renderAnnouncements() {
+            announcementsList.innerHTML = mockAnnouncements.map((ann, index) => {
+              const categoryColors = { Event: 'bg-blue-500/20 text-blue-300', Notice: 'bg-yellow-500/20 text-yellow-300', Deadline: 'bg-purple-500/20 text-purple-300' };
+              const statusColors = { New: 'bg-green-500/20 text-green-300', Urgent: 'bg-red-500/20 text-red-400 animate-pulse' };
+              
+              const categoryBadge = `<span class="px-3 py-1 text-sm font-medium rounded-full ${categoryColors[ann.category]}">${ann.category}</span>`;
+              const statusBadge = ann.status ? `<span class="px-3 py-1 text-sm font-bold rounded-full ${statusColors[ann.status]}">${ann.status}</span>` : '';
+
+              return `
+                <div data-aos="fade-up" data-aos-delay="${index * 100}" class="bg-gray-900/50 border border-gray-800 rounded-lg p-6 backdrop-blur-sm shadow-lg transition-all hover:border-purple-600/50">
+                  <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-xl font-semibold text-gray-100">${ann.title}</h3>
+                    <div class="flex items-center gap-2">${categoryBadge}${statusBadge}</div>
+                  </div>
+                  <p class="text-gray-400 mb-4">${ann.content}</p>
+                  <p class="text-xs text-gray-500 text-right">${ann.date}</p>
+                </div>
+              `;
+            }).join('');
+          }
+
+          function renderMenu(day) {
+              const dayMenu = currentMenuRatings[day];
+              const meals = ['breakfast', 'lunch', 'dinner'];
+              
+              menuCardsContainer.innerHTML = meals.map(meal => {
+                  const mealTitle = meal.charAt(0).toUpperCase() + meal.slice(1);
+                  const itemsHtml = dayMenu[meal].map((item, itemIndex) => {
+                      const starsHtml = [1, 2, 3, 4, 5].map(star => `
+                          <svg data-day="${day}" data-meal="${meal}" data-item-index="${itemIndex}" data-rating-value="${star}" class="w-5 h-5 cursor-pointer star ${star <= item.rating ? 'text-yellow-400' : 'text-gray-600'} hover:text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
+                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                          </svg>
+                      `).join('');
+                      return `
+                          <li class="flex justify-between items-center">
+                              <span class="text-gray-300">${item.name}</span>
+                              <div class="flex">${starsHtml}</div>
+                          </li>
+                      `;
+                  }).join('');
+
+                  return `
+                      <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-6">
+                          <h3 class="text-xl font-semibold mb-4 text-purple-300">${mealTitle}</h3>
+                          <ul class="space-y-3">${itemsHtml}</ul>
+                      </div>
+                  `;
+              }).join('');
+          }
+
+          function renderMenuDaySelector(selectedDay) {
+              menuDaySelector.innerHTML = Object.keys(mockMenu).map(day => `
+                  <button data-day="${day}" class="menu-day-btn px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${selectedDay === day ? 'bg-purple-600 text-white shadow-lg' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'}">
+                      ${day}
+                  </button>
+              `).join('');
+          }
+
+          function renderFeedbackRatings() {
+              feedbackRatingsContainer.innerHTML = feedbackRatings.map((rating, index) => `
+                  <div data-rating-index="${index}" class="text-center cursor-pointer group feedback-rating-item">
+                      <span class="text-4xl sm:text-5xl transition-transform duration-200 ease-in-out group-hover:scale-125 ${selectedFeedbackRating === index ? 'scale-125' : 'scale-100 opacity-50'}">
+                          ${rating.emoji}
+                      </span>
+                      <p class="text-xs sm:text-sm mt-2 font-medium transition-colors ${selectedFeedbackRating === index ? 'text-purple-300' : 'text-gray-500'}">${rating.label}</p>
+                  </div>
+              `).join('');
+          }
+          
+          // --- EVENT HANDLERS & LOGIC ---
+
+          function switchSection(targetSectionId) {
+            sections.forEach(section => {
+              if (section.id === targetSectionId) {
+                section.classList.remove('hidden');
+              } else {
+                section.classList.add('hidden');
+              }
+            });
+
+            navLinks.forEach(link => {
+              if (link.dataset.section === targetSectionId.replace('-section', '')) {
+                link.classList.add('text-purple-400');
+              } else {
+                link.classList.remove('text-purple-400');
+              }
+            });
+            // Refresh AOS animations for newly visible elements
+            AOS.refresh();
+          }
+
+          navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+              e.preventDefault();
+              switchSection(link.dataset.section + '-section');
+            });
+          });
+
+          logo.addEventListener('click', () => switchSection('home-section'));
+
+          // Modal Logic
+          function showModal() {
+              loginModal.classList.remove('hidden');
+              loginModal.classList.add('flex');
+          }
+          function hideModal() {
+              loginModal.classList.add('hidden');
+              loginModal.classList.remove('flex');
+          }
+          signInBtn.addEventListener('click', showModal);
+          closeModalBtn.addEventListener('click', hideModal);
+          loginModal.addEventListener('click', (e) => {
+              if (e.target === loginModal) hideModal();
+          });
+          window.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape' && !loginModal.classList.contains('hidden')) hideModal();
+          });
+
+          // Menu Logic
+          menuDaySelector.addEventListener('click', (e) => {
+              if (e.target.matches('.menu-day-btn')) {
+                  const day = e.target.dataset.day;
+                  renderMenuDaySelector(day);
+                  renderMenu(day);
+              }
+          });
+
+          menuCardsContainer.addEventListener('click', (e) => {
+              const star = e.target.closest('.star');
+              if (star) {
+                  const { day, meal, itemIndex, ratingValue } = star.dataset;
+                  currentMenuRatings[day][meal][itemIndex].rating = parseInt(ratingValue);
+                  renderMenu(day);
+              }
+          });
+
+          // Complaint Form Logic
+          complaintForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              complaintForm.classList.add('hidden');
+              complaintSuccess.classList.remove('hidden');
+              setTimeout(() => {
+                  complaintSuccess.classList.add('hidden');
+                  complaintForm.classList.remove('hidden');
+                  complaintForm.reset();
+              }, 5000);
+          });
+
+          // Feedback Form Logic
+          feedbackRatingsContainer.addEventListener('click', (e) => {
+              const ratingItem = e.target.closest('.feedback-rating-item');
+              if (ratingItem) {
+                  selectedFeedbackRating = parseInt(ratingItem.dataset.ratingIndex);
+                  feedbackSubmitBtn.disabled = false;
+                  renderFeedbackRatings();
+              }
+          });
+          
+          feedbackForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              feedbackForm.classList.add('hidden');
+              feedbackSuccess.classList.remove('hidden');
+              setTimeout(() => {
+                  feedbackSuccess.classList.add('hidden');
+                  feedbackForm.classList.remove('hidden');
+                  feedbackForm.reset();
+                  selectedFeedbackRating = null;
+                  feedbackSubmitBtn.disabled = true;
+                  renderFeedbackRatings();
+              }, 5000);
+          });
+
+          // --- INITIALIZATION ---
+          function initialize() {
+            AOS.init({ once: true });
+
+            // Generate login modal rings
+            modalRingContainer.innerHTML = Array.from({ length: 50 }).map((_, i) => `
+              <span class="absolute left-0 w-8 h-1.5 bg-[#2c4766] rounded-lg origin-[128px] scale-[2.2] animate-blink"
+                    style="transform: rotate(calc(${i} * (360deg / 50))); animation-delay: calc(${i} * (3s / 50));">
+              </span>`).join('');
+            
+            // Render initial content
+            renderAnnouncements();
+            renderMenuDaySelector('Monday');
+            renderMenu('Monday');
+            renderFeedbackRatings();
+
+            // Set initial active section
+            switchSection('home-section');
+          }
+
+          initialize();
+      });
+    </script>
+  </body>
+</html>
